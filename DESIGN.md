@@ -1,20 +1,20 @@
 ---
 version: alpha
 name: Nightpaper
-description: Calm dark-navy surfaces, teal accent, serif display type. Gordon's cross-product SaaS theme (first shipped in NomadGuard).
+description: Calm dark-navy surfaces, teal accent, serif display type. Gordon's cross-product SaaS theme (first shipped in NomadGuard). Repainted 2026-12 for gordonlee.xyz with aight.to's indigo-on-ink palette.
 colors:
-  primary: "#14B8A6"
-  secondary: "#1E3A5F"
-  tertiary: "#5EEAD4"
-  neutral: "#101E30"
-  surface: "#182A40"
-  surface-raised: "#16283E"
-  border: "#223550"
-  ink: "#EDF2F7"
-  muted: "#7D8EA3"
-  safe: "#22C55E"
-  warning: "#F59E0B"
-  danger: "#EF4444"
+  primary: "#818cf8"
+  secondary: "#4f46e5"
+  tertiary: "#a5b4fc"
+  neutral: "#0e0f1d"
+  surface: "#1c1d2e"
+  surface-raised: "#1c1e3a"
+  border: "#2e3050"
+  ink: "#eef0fb"
+  muted: "#a3a8c2"
+  safe: "#4ade80"
+  warning: "#fbbf24"
+  danger: "#f87171"
 typography:
   display-lg:
     fontFamily: Georgia, 'Noto Serif', serif
@@ -65,19 +65,19 @@ components:
     typography: "{typography.display-md}"
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "#06201C"
+    textColor: "#0e0f1d"
     rounded: "{rounded.md}"
     padding: 14px
   button-primary-hover:
     backgroundColor: "{colors.tertiary}"
-    textColor: "#06201C"
+    textColor: "#0e0f1d"
   button-secondary:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
     padding: 14px
   pill-accent:
-    backgroundColor: "#22364E"
+    backgroundColor: "#26284c"
     textColor: "{colors.tertiary}"
     rounded: "{rounded.full}"
     padding: 6px
@@ -92,10 +92,10 @@ components:
     rounded: "{rounded.full}"
     padding: 6px
   badge-danger:
-    backgroundColor: "{colors.surface}"
-    textColor: "#F87171"
-    rounded: "{rounded.full}"
-    padding: 6px
+   backgroundColor: "{colors.surface}"
+   textColor: "#f87171"
+   rounded: "{rounded.full}"
+   padding: 6px
   header:
     backgroundColor: "{colors.surface-raised}"
     textColor: "{colors.ink}"
@@ -115,9 +115,10 @@ components:
 Nightpaper is a dark-first identity for utility SaaS products: the calm of
 paper-like flat surfaces, transposed to deep navy. Three moves define it —
 **flatness** (hairline borders, no shadows, no gradients), **serif display
-type** over sans body, and **one accent** (teal) with semantic colors
+type** over sans body, and **one accent** with semantic colors
 reserved strictly for state. It should read as a quiet instrument panel,
-not a marketing page.
+not a marketing page. (This copy is repainted with aight.to's dark palette:
+ink-dark neutrals with an indigo accent.)
 
 Born as direction C3 of the NomadGuard redesign (2026-08); intended to be
 dropped into any future product repo as-is, swapping only the accent if the
@@ -125,14 +126,14 @@ product's brand demands it.
 
 ## Colors
 
-- **Neutral (#101E30):** App background. Deep navy, never pure black.
-- **Surface (#182A40):** Cards, sheets, inputs. One step lighter; separated
+- **Neutral (#0e0f1d):** App background. Near-black ink navy, never pure black.
+- **Surface (#1c1d2e):** Cards, sheets, inputs. One step lighter; separated
   from the background by border, not elevation.
-- **Surface-raised (#16283E):** Hero/header zones. Flat — no gradient.
-- **Border (#223550):** Hairlines everywhere a shadow would have been.
-- **Ink (#EDF2F7) / Muted (#7D8EA3):** Two text tones only. If a third
+- **Surface-raised (#1c1e3a):** Hero/header zones. Flat — no gradient.
+- **Border (#2e3050):** Hairlines everywhere a shadow would have been.
+- **Ink (#eef0fb) / Muted (#a3a8c2):** Two text tones only. If a third
   seems needed, the hierarchy is wrong.
-- **Primary (#14B8A6) / Tertiary (#5EEAD4):** Teal accent and its bright
+- **Primary (#818cf8) / Tertiary (#a5b4fc):** Indigo accent and its bright
   variant for text-on-dark-pill use. The only decorative color.
 - **Safe / Warning / Danger:** Semantic state only (progress, alerts,
   countdowns). Never used decoratively — that's what keeps them meaningful.
@@ -161,13 +162,13 @@ border. No drop shadows, no glassmorphism, no gradient fills. Motion
 
 - **card:** flat surface, hairline border, 18px radius. The workhorse.
 - **card-title:** serif, ink — the only serif inside a card.
-- **button-primary:** teal fill, near-black text (contrast-safe on teal).
-- **pill-accent:** dark pill with bright-teal text for small live values
+- **button-primary:** indigo fill, near-black text (contrast-safe on indigo).
+- **pill-accent:** dark pill with bright-indigo text for small live values
   ("13 left"), the signature micro-element.
 
 ## Do's and Don'ts
 
-- Do keep exactly one accent color per product; swap teal per brand if needed.
+- Do keep exactly one accent color per product; swap the accent per brand if needed.
 - Do give every screen one serif moment — usually the title or the hero number.
 - Don't add shadows or gradients; if separation fails, adjust surface tones.
 - Don't use safe/warning/danger for anything that isn't state.

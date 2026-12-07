@@ -12,7 +12,7 @@ Personal site for Gordon Lee — AI automation consulting for Hong Kong SMBs. St
 
 The site uses the [Nightpaper](https://github.com/g0rdonL/nightpaper) theme; `DESIGN.md` is a copy of its spec and is the source of truth for tokens. Read it before touching the UI.
 
-- Colour: dark navy surfaces (`#101E30` / `#182A40`), hairline borders, one teal accent (`#14B8A6`); dark only, no theme toggle
+- Colour: near-black navy surfaces (`#0e0f1d` / `#1c1d2e`), hairline borders, one indigo accent (`#818cf8`) — matched to aight.to's dark palette; dark only, no theme toggle
 - Type: Georgia / Noto Serif for titles and hero numbers, platform sans for everything else; Noto Serif SC / Noto Sans SC for Chinese
 - Flat: no shadows, gradients or glass; 18px cards, 12px controls
 - Bilingual: every English line is followed by its Simplified Chinese counterpart in a `.zh` span
