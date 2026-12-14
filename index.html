@@ -52,7 +52,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
 <style>
 /* ---------- Nightpaper tokens (see DESIGN.md) ---------- */
 :root{
@@ -60,10 +60,8 @@
   --ink:#eef0fb; --muted:#a3a8c2;
   --accent:#818cf8; --accent-2:#a5b4fc; --on-accent:#0e0f1d; --pill:#26284c;
   --safe:#4ade80; --warning:#fbbf24; --danger:#f87171;
-  --serif:Georgia,'Noto Serif','Noto Serif SC',serif;
-  --sans:-apple-system,'Segoe UI',Roboto,'Noto Sans SC',system-ui,sans-serif;
-  --zh-sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
-  --zh-serif:'Noto Serif SC','Songti SC','SimSun',serif;
+  --serif:Georgia,'Noto Serif',serif;
+  --sans:-apple-system,'Segoe UI',Roboto,system-ui,sans-serif;
   --r-sm:8px; --r-md:12px; --r-lg:18px; --r-full:999px;
   --max:1180px; --pad:48px;
 }
@@ -84,10 +82,6 @@ h1 em,h2 em{font-style:italic;color:var(--accent);font-weight:500}
 .eyebrow{font-weight:500;font-size:.6875rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);line-height:1.4}
 
 /* bilingual: Chinese follows each English line as its own block */
-.zh{display:block;font-family:var(--zh-sans);color:var(--muted);font-style:normal;letter-spacing:0;font-weight:400}
-h1 .zh,h2 .zh,h3 .zh{font-family:var(--zh-serif);color:var(--ink);font-weight:500}
-.inline .zh,.zh.inline{display:inline;margin-left:.5em}
-.zh .hl{color:var(--accent)}
 
 /* ---------- header ---------- */
 .header{position:sticky;top:0;z-index:20;background:var(--raised);border-bottom:1px solid var(--line)}
@@ -97,13 +91,11 @@ h1 .zh,h2 .zh,h3 .zh{font-family:var(--zh-serif);color:var(--ink);font-weight:50
 .nav{display:flex;gap:28px;font-size:.92rem;color:var(--muted)}
 .nav a{padding:6px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
 .nav a:hover{color:var(--ink);border-color:var(--accent)}
-.nav .zh{display:inline;margin-left:5px;color:var(--muted);font-size:.9em}
 .header-right{display:flex;align-items:center;gap:12px}
 .header-right .btn{gap:0}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;white-space:nowrap;text-align:center;min-height:48px;padding:12px 22px;border-radius:var(--r-md);font-family:var(--sans);font-weight:500;font-size:.95rem;line-height:1.2;border:1px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.btn .zh{display:inline;margin-left:0;font-weight:400;color:inherit;opacity:.85}
 .btn-primary{background:var(--accent);color:var(--on-accent)}
 .btn-primary:hover{background:var(--accent-2)}
 .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
@@ -114,11 +106,8 @@ h1 .zh,h2 .zh,h3 .zh{font-family:var(--zh-serif);color:var(--ink);font-weight:50
 .hero{background:var(--raised);border-bottom:1px solid var(--line);padding:96px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:64px;align-items:end}
 .hero .eyebrow{margin-bottom:28px}
-.hero .eyebrow .zh{display:inline;margin-left:10px;color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--zh-sans)}
 .hero h1{font-size:clamp(2.6rem,5.6cqw,4.6rem);line-height:1.08;margin-bottom:28px}
-.hero h1 .zh{font-size:.46em;margin-top:18px;line-height:1.3;font-weight:500}
 .lede{font-size:1.2rem;color:var(--muted);max-width:60ch;line-height:1.5}
-.lede .zh{font-size:.94em;margin-top:12px;color:var(--muted)}
 .hl{color:var(--accent-2);font-weight:500}
 .hero-cta{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
 .proof{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
@@ -126,38 +115,30 @@ h1 .zh,h2 .zh,h3 .zh{font-family:var(--zh-serif);color:var(--ink);font-weight:50
 .proof-row:first-child{border-top:0}
 .proof-row .k{font-weight:500;font-size:.6875rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .proof-row .v{font-family:var(--serif);font-weight:500;font-size:1.125rem;color:var(--ink);line-height:1.3}
-.proof-row .v .zh{font-size:.8em;margin-top:5px;font-family:var(--zh-sans);color:var(--muted);font-weight:400}
 
 /* ---------- sections ---------- */
 .section{padding:88px 0;border-top:1px solid var(--line)}
 .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start;margin-bottom:52px}
 .section-head .num{font-weight:500;font-size:.6875rem;color:var(--accent);letter-spacing:.04em;margin-bottom:14px;font-variant-numeric:tabular-nums}
 .section-head h2{font-size:clamp(1.9rem,3.4cqw,2.75rem);line-height:1.1}
-.section-head h2 .zh{font-size:.55em;margin-top:8px}
 .section-intro{color:var(--muted);font-size:1.08rem;max-width:58ch;padding-top:8px}
-.section-intro .zh{font-size:.94em;margin-top:10px;color:var(--muted)}
 
 /* tiers */
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tier{position:relative;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:24px;display:flex;flex-direction:column;gap:14px}
 .tier.featured{border-color:var(--accent)}
 .tier .k{font-weight:500;font-size:.6875rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:12px;align-items:center}
-.tier .k .zh{display:inline;margin-left:8px;color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--zh-sans)}
 .tier .badge{position:absolute;top:-13px;right:20px;font-family:var(--sans);font-weight:500;font-size:.7rem;letter-spacing:.02em;text-transform:none;color:var(--accent-2);background:var(--pill);border:1px solid var(--line);padding:5px 12px;border-radius:var(--r-full);white-space:nowrap}
 .tier h3{font-size:1.5rem;line-height:1.2}
-.tier h3 .zh{font-size:.62em;margin-top:6px;font-weight:500}
 .tier .price{font-family:var(--serif);font-weight:500;font-size:1.7rem;color:var(--ink);letter-spacing:-.01em;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
 .tier .price small{font-family:var(--sans);font-weight:500;font-size:.6875rem;letter-spacing:.04em;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase}
 .tier .proto{font-size:.8125rem;color:var(--accent);font-variant-numeric:tabular-nums}
 .tier p.desc{color:var(--muted);font-size:.98rem;flex:1;border-top:1px solid var(--line);margin-top:6px;padding-top:16px}
-.tier .desc .zh{font-size:.94em;margin-top:8px;color:var(--muted)}
 .tier ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:4px}
 .tier li{font-size:.92rem;color:var(--ink);padding-left:22px;position:relative;line-height:1.45}
 .tier li::before{content:'';position:absolute;left:0;top:.6em;width:12px;height:1px;background:var(--accent)}
-.tier li .zh{font-size:.94em;color:var(--muted)}
 .retainer{margin-top:24px;display:flex;gap:16px;align-items:flex-start;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);color:var(--muted);font-size:.95rem}
 .retainer .plus{font-family:var(--serif);font-size:1.6rem;line-height:1;color:var(--accent);font-weight:500}
-.retainer .zh{font-size:.94em;margin-top:6px;color:var(--muted)}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
@@ -166,26 +147,19 @@ h1 .zh,h2 .zh,h3 .zh{font-family:var(--zh-serif);color:var(--ink);font-weight:50
 .step::before{content:'';position:absolute;top:-1px;left:0;width:40px;height:2px;background:var(--accent)}
 .step .n{font-family:var(--serif);font-weight:500;font-size:2rem;color:var(--accent);line-height:1;margin-bottom:18px;font-variant-numeric:tabular-nums}
 .step h3{font-size:1.25rem;margin-bottom:10px}
-.step h3 .zh{font-size:.78em;margin-top:4px;font-weight:500}
 .step p{color:var(--muted);font-size:.95rem}
-.step p .zh{font-size:.94em;margin-top:8px;color:var(--muted)}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px}
 .about-body p{font-size:1.12rem;color:var(--ink);margin-bottom:26px;max-width:58ch;line-height:1.55}
 .about-body p:first-child{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.35;color:var(--ink)}
-.about-body p:first-child .zh{font-size:.72em;font-family:var(--zh-sans);font-weight:400}
 .about-body strong{color:var(--ink);font-weight:500}
-.about-body .zh{font-size:.92em;margin-top:8px;color:var(--muted)}
-.about-body .zh strong{color:var(--muted)}
 .about-side h3{font-family:var(--sans);font-weight:500;font-size:.6875rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.about-side h3 .zh{display:inline;margin-left:8px;font-family:var(--zh-sans);color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400;font-size:1em}
 .about-side h3:not(:first-child){margin-top:36px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{font-size:.8125rem;padding:6px 12px;border-radius:var(--r-full);border:1px solid var(--line);color:var(--ink);background:var(--surface)}
 .langs{display:grid;grid-template-columns:1fr auto;row-gap:10px;column-gap:24px;font-size:.95rem}
 .langs dt{color:var(--ink)}
-.langs dt .zh{display:inline;margin-left:6px;color:var(--muted);font-size:.94em}
 .langs dd{color:var(--muted);font-size:.8125rem;text-align:right;align-self:center}
 
 /* experience */
@@ -193,22 +167,15 @@ h1 .zh,h2 .zh,h3 .zh{font-family:var(--zh-serif);color:var(--ink);font-weight:50
 .tl-row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .tl-date{font-weight:500;font-size:.8125rem;color:var(--accent);padding-top:4px;font-variant-numeric:tabular-nums}
 .tl-body h3{font-size:1.25rem;margin-bottom:4px}
-.tl-body h3 .zh{display:inline;margin-left:10px;font-size:.78em;font-weight:500;color:var(--muted)}
 .tl-body .role{color:var(--ink);font-size:.98rem;margin-bottom:6px}
-.tl-body .role .zh{display:inline;margin-left:8px;font-size:.94em;color:var(--muted)}
 .tl-body .desc{color:var(--muted);font-size:.92rem;max-width:62ch}
-.tl-body .desc .zh{font-size:.94em;margin-top:4px;color:var(--muted)}
 .awards{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .award{border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 20px;background:var(--surface)}
 .award .k{font-weight:500;font-size:.6875rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.award .k .zh{display:inline;margin-left:6px;color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--zh-sans)}
 .award strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.125rem;color:var(--ink);margin-bottom:4px;line-height:1.3}
-.award strong .zh{font-size:.8em;margin-top:4px;font-family:var(--zh-sans);font-weight:400;color:var(--muted)}
 .award span{color:var(--muted);font-size:.9rem}
-.award span .zh{display:inline;margin-left:6px;color:var(--muted)}
 .sub-head{margin:56px 0 20px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .sub-head h3{font-size:1.5rem}
-.sub-head h3 .zh{display:inline;margin-left:10px;font-size:.7em;color:var(--muted);font-weight:500}
 .sub-head a{font-size:.8125rem;font-weight:500;color:var(--accent)}
 .sub-head a:hover{color:var(--accent-2)}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -218,7 +185,6 @@ a.card:hover{border-color:var(--accent)}
 .card-tag.venture{color:var(--muted)}
 .card h3{font-size:1.25rem}
 .card p{color:var(--muted);font-size:.92rem;flex:1}
-.card p .zh{font-size:.94em;margin-top:6px;color:var(--muted)}
 .card-link{font-size:.8125rem;font-weight:500;color:var(--ink)}
 .card-link.muted{color:var(--muted)}
 
@@ -227,9 +193,7 @@ a.card:hover{border-color:var(--accent)}
 .contact .panel{margin-top:88px;background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);padding:64px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
 .contact .num{font-weight:500;font-size:.6875rem;color:var(--accent);letter-spacing:.04em;margin-bottom:18px;font-variant-numeric:tabular-nums}
 .contact h2{color:var(--ink);font-size:clamp(2rem,4.2cqw,3.4rem);line-height:1.08;margin-bottom:22px}
-.contact h2 .zh{color:var(--ink);font-size:.5em;margin-top:12px;font-weight:500}
 .contact p{color:var(--muted);font-size:1.05rem;max-width:44ch;margin-bottom:28px}
-.contact p .zh{color:var(--muted);font-size:.94em;margin-top:8px}
 .contact-links{display:flex;gap:12px;flex-wrap:wrap}
 .contact-side{display:flex;flex-direction:column;gap:6px}
 .contact-side .email{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:10px;word-break:break-all;transition:color .15s}
@@ -260,7 +224,6 @@ a.card:hover{border-color:var(--accent)}
   .header-right .btn .long{display:none}
   .hero{padding:56px 0 48px}
   .hero h1{font-size:2.375rem}
-  .hero h1 .zh{font-size:.5em;margin-top:12px}
   .lede{font-size:1.08rem}
   .hero-cta .btn{flex:1 1 100%}
   .section{padding:64px 0}
@@ -281,11 +244,11 @@ a.card:hover{border-color:var(--accent)}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Gordon Lee — home"><span class="mark" aria-hidden="true">g</span>Gordon Lee</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#services">Services<span class="zh">服务</span></a>
-      <a href="#process">Process<span class="zh">流程</span></a>
-      <a href="#about">About<span class="zh">关于</span></a>
-      <a href="#experience">Experience<span class="zh">经历</span></a>
-      <a href="#contact">Contact<span class="zh">联系</span></a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="header-right">
       <a class="btn btn-primary btn-sm" href="#contact">Book<span class="long">&nbsp;a free</span>&nbsp;call</a>
@@ -297,15 +260,15 @@ a.card:hover{border-color:var(--accent)}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">AI automation consulting · Hong Kong SMBs<span class="zh">AI 自动化咨询 · 香港中小企业</span></p>
-      <h1>I automate your <em>busywork</em>.<span class="zh">我为你自动化繁琐工作。</span></h1>
-      <p class="lede">WhatsApp AI assistants, workflow automation, and custom AI agents for Hong Kong small businesses — built and run by someone who operates <span class="hl">four live AI-agent systems</span> across real businesses today, not slideware.<span class="zh">面向香港中小企业的 WhatsApp AI 助手、工作流自动化与定制 AI 代理 —— 由一个正在四个真实业务中运营着<span class="hl">四套线上 AI 代理系统</span>的人亲自构建和维护，不是幻灯片概念。</span></p>
-      <div class="hero-cta"><a class="btn btn-primary" href="#contact">Book a free consultation<span class="zh">预约免费咨询</span></a><a class="btn btn-ghost" href="#services">See pricing<span class="zh">查看价格</span> →</a></div>
+      <p class="eyebrow">AI automation consulting · Hong Kong SMBs</p>
+      <h1>I automate your <em>busywork</em>.</h1>
+      <p class="lede">WhatsApp AI assistants, workflow automation, and custom AI agents for Hong Kong small businesses — built and run by someone who operates <span class="hl">four live AI-agent systems</span> across real businesses today, not slideware.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href="#contact">Book a free consultation</a><a class="btn btn-ghost" href="#services">See pricing →</a></div>
     </div>
     <aside class="proof" aria-label="How I work">
-      <div class="proof-row"><div class="k">Free</div><div class="v">30-min consultation + written plan<span class="zh">30 分钟咨询 + 书面方案</span></div></div>
-      <div class="proof-row"><div class="k">Proof</div><div class="v">Working prototype before you commit<span class="zh">先看可运行原型，再决定是否投入</span></div></div>
-      <div class="proof-row"><div class="k">Pricing</div><div class="v">Fixed, by complexity — no hourly guessing<span class="zh">按复杂度固定报价，不按小时猜测收费</span></div></div>
+      <div class="proof-row"><div class="k">Free</div><div class="v">30-min consultation + written plan</div></div>
+      <div class="proof-row"><div class="k">Proof</div><div class="v">Working prototype before you commit</div></div>
+      <div class="proof-row"><div class="k">Pricing</div><div class="v">Fixed, by complexity — no hourly guessing</div></div>
     </aside>
   </div>
 </section>
@@ -313,62 +276,62 @@ a.card:hover{border-color:var(--accent)}
 <section id="services" class="section">
   <div class="wrap">
     <div class="section-head">
-      <div><div class="num">01</div><h2>Services &amp; <em>pricing</em><span class="zh">服务与价格</span></h2></div>
-      <p class="section-intro">Every project starts free. I diagnose the problem, hand you a written plan with a fixed price, then build a paid prototype (creditable against the final build) so you see it working before paying in full.<span class="zh">每个项目都从免费开始。我先诊断问题，给你一份带固定报价的书面方案，再制作一个付费原型（可抵扣最终项目费用），让你在全额付款前先看到它真实运作。</span></p>
+      <div><div class="num">01</div><h2>Services &amp; <em>pricing</em></h2></div>
+      <p class="section-intro">Every project starts free. I diagnose the problem, hand you a written plan with a fixed price, then build a paid prototype (creditable against the final build) so you see it working before paying in full.</p>
     </div>
     <div class="tiers">
       <article class="tier">
-        <div class="k"><span>Tier 1 · Simple<span class="zh">第一档 · 简单</span></span></div>
-        <h3>Single automation<span class="zh">单一自动化</span></h3>
+        <div class="k"><span>Tier 1 · Simple</span></div>
+        <h3>Single automation</h3>
         <div class="price"><small>Fixed price</small>HKD 2,300 – 4,700</div>
         <div class="proto">Prototype: HKD 460 – 940 (20%, creditable)</div>
-        <p class="desc">One trigger, one action, existing API. Get a repetitive task off your plate this week.<span class="zh">一个触发条件，一个动作，使用现有 API。本周就能帮你摆脱一项重复性工作。</span></p>
+        <p class="desc">One trigger, one action, existing API. Get a repetitive task off your plate this week.</p>
         <ul>
-          <li>WhatsApp auto-reply / FAQ bot<span class="zh">WhatsApp 自动回复 / FAQ 机器人</span></li>
-          <li>Single-system integration<span class="zh">单系统集成</span></li>
-          <li>1 week typical turnaround<span class="zh">通常 1 周交付</span></li>
+          <li>WhatsApp auto-reply / FAQ bot</li>
+          <li>Single-system integration</li>
+          <li>1 week typical turnaround</li>
         </ul>
       </article>
       <article class="tier featured">
-        <div class="k"><span>Tier 2 · Standard<span class="zh">第二档 · 标准</span></span><span class="badge">Sweet spot · 最适合</span></div>
-        <h3>Multi-step workflow<span class="zh">多步骤工作流</span></h3>
+        <div class="k"><span>Tier 2 · Standard</span><span class="badge">Sweet spot</span></div>
+        <h3>Multi-step workflow</h3>
         <div class="price"><small>Fixed price</small>HKD 6,200 – 11,700</div>
         <div class="proto">Prototype: HKD 1,240 – 2,340 (20%, creditable)</div>
-        <p class="desc">Connects 2-3 systems with branching logic — the sweet spot for most SMB operations.<span class="zh">连接 2-3 个系统并带分支逻辑 —— 大多数中小企业业务的最佳选择。</span></p>
+        <p class="desc">Connects 2-3 systems with branching logic — the sweet spot for most SMB operations.</p>
         <ul>
-          <li>Lead qualification + CRM logging<span class="zh">线索筛选 + CRM 记录</span></li>
-          <li>Order/booking automation<span class="zh">订单/预约自动化</span></li>
-          <li>2-3 week typical turnaround<span class="zh">通常 2-3 周交付</span></li>
+          <li>Lead qualification + CRM logging</li>
+          <li>Order/booking automation</li>
+          <li>2-3 week typical turnaround</li>
         </ul>
       </article>
       <article class="tier">
-        <div class="k"><span>Tier 3 · Complex<span class="zh">第三档 · 复杂</span></span></div>
-        <h3>Custom AI agent<span class="zh">定制 AI 代理</span></h3>
+        <div class="k"><span>Tier 3 · Complex</span></div>
+        <h3>Custom AI agent</h3>
         <div class="price"><small>Fixed price</small>HKD 15,600 – 31,000+</div>
         <div class="proto">Prototype: HKD 3,120 – 6,200+ (20%, creditable)</div>
-        <p class="desc">Multiple data sources, persistent memory, error handling for real edge cases. Scoped individually.<span class="zh">多数据源、持久记忆、针对真实边缘案例的错误处理。按项目单独评估范围。</span></p>
+        <p class="desc">Multiple data sources, persistent memory, error handling for real edge cases. Scoped individually.</p>
         <ul>
-          <li>Custom AI agents with memory/state<span class="zh">带记忆/状态的定制 AI 代理</span></li>
-          <li>Multi-channel + multi-system orchestration<span class="zh">多渠道 + 多系统编排</span></li>
-          <li>Timeline scoped after consultation<span class="zh">咨询后确定时间安排</span></li>
+          <li>Custom AI agents with memory/state</li>
+          <li>Multi-channel + multi-system orchestration</li>
+          <li>Timeline scoped after consultation</li>
         </ul>
       </article>
     </div>
-    <div class="retainer"><span class="plus" aria-hidden="true">+</span><div>Optional monthly retainer (10–15% of build cost) for maintenance, monitoring, and tuning after go-live.<span class="zh">可选月度维护合约（build 费用的 10–15%），用于上线后的维护、监控与调优。</span></div></div>
+    <div class="retainer"><span class="plus" aria-hidden="true">+</span><div>Optional monthly retainer (10–15% of build cost) for maintenance, monitoring, and tuning after go-live.</div></div>
   </div>
 </section>
 
 <section id="process" class="section">
   <div class="wrap">
     <div class="section-head">
-      <div><div class="num">02</div><h2>How it <em>works</em><span class="zh">合作流程</span></h2></div>
-      <p class="section-intro">Four steps, no pressure at step one or two.<span class="zh">四个步骤，前两步完全无压力、无需承诺。</span></p>
+      <div><div class="num">02</div><h2>How it <em>works</em></h2></div>
+      <p class="section-intro">Four steps, no pressure at step one or two.</p>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">01</div><h3>Free consultation<span class="zh">免费咨询</span></h3><p>30-min call. I diagnose what's manual, what's costing you time, and whether automation is worth it for you.<span class="zh">30 分钟通话，我会诊断哪些是人工操作、哪些在浪费你的时间，以及自动化是否值得为你做。</span></p></div>
-      <div class="step"><div class="n">02</div><h3>Written plan<span class="zh">书面方案</span></h3><p>Within 48h: the problem in your words, the proposed solution, and a fixed price by complexity tier.<span class="zh">48 小时内交付：用你的话描述问题、提出的解决方案，以及按复杂度档次的固定报价。</span></p></div>
-      <div class="step"><div class="n">03</div><h3>Paid prototype<span class="zh">付费原型</span></h3><p>A working mini-demo — real messages, real data. 20% of quoted price, fully credited if you proceed.<span class="zh">一个可运行的小型演示 —— 真实消息、真实数据。费用为报价的 20%，如继续合作可全额抵扣。</span></p></div>
-      <div class="step"><div class="n">04</div><h3>Build &amp; launch<span class="zh">构建与上线</span></h3><p>Live demo of the prototype, then full build. Remaining balance due on delivery.<span class="zh">原型现场演示后进行完整构建，剩余尾款于交付时结清。</span></p></div>
+      <div class="step"><div class="n">01</div><h3>Free consultation</h3><p>30-min call. I diagnose what's manual, what's costing you time, and whether automation is worth it for you.</p></div>
+      <div class="step"><div class="n">02</div><h3>Written plan</h3><p>Within 48h: the problem in your words, the proposed solution, and a fixed price by complexity tier.</p></div>
+      <div class="step"><div class="n">03</div><h3>Paid prototype</h3><p>A working mini-demo — real messages, real data. 20% of quoted price, fully credited if you proceed.</p></div>
+      <div class="step"><div class="n">04</div><h3>Build &amp; launch</h3><p>Live demo of the prototype, then full build. Remaining balance due on delivery.</p></div>
     </div>
   </div>
 </section>
@@ -376,24 +339,24 @@ a.card:hover{border-color:var(--accent)}
 <section id="about" class="section">
   <div class="wrap">
     <div class="section-head">
-      <div><div class="num">03</div><h2>About<span class="zh">关于我</span></h2></div>
+      <div><div class="num">03</div><h2>About</h2></div>
     </div>
     <div class="about-grid">
       <div class="about-body">
-        <p>I'm a software engineer working at the intersection of distributed systems and crypto. At <strong>OKX</strong> I worked on the kind of backend and reliability problems that have to be right the first time.<span class="zh">我是一名软件工程师，工作于分布式系统与加密货币的交叉领域。在 <strong>OKX</strong>，我负责那些必须一次做对的后端与可靠性问题。</span></p>
-        <p>Outside the day job I build and operate my own systems — AI-agent infrastructure, automation pipelines, and a handful of ventures across travel, real estate, and developer tooling. I like owning a problem from the database to the deploy.<span class="zh">工作之外，我构建并运营自己的系统 —— AI 代理基础设施、自动化流水线，以及几个横跨旅游、房地产和开发者工具领域的项目。我喜欢从数据库到部署，全程掌控一个问题。</span></p>
-        <p>Durham University graduate, lifelong tinkerer, and someone who would rather ship something small and real than talk about something big and vague.<span class="zh">杜伦大学毕业，终身的动手实践者，比起空谈宏大模糊的构想，更愿意交付小而真实的成果。</span></p>
+        <p>I'm a software engineer working at the intersection of distributed systems and crypto. At <strong>OKX</strong> I worked on the kind of backend and reliability problems that have to be right the first time.</p>
+        <p>Outside the day job I build and operate my own systems — AI-agent infrastructure, automation pipelines, and a handful of ventures across travel, real estate, and developer tooling. I like owning a problem from the database to the deploy.</p>
+        <p>Durham University graduate, lifelong tinkerer, and someone who would rather ship something small and real than talk about something big and vague.</p>
       </div>
       <aside class="about-side">
-        <h3>Toolbox<span class="zh">技术工具</span></h3>
+        <h3>Toolbox</h3>
         <div class="chips"><span>Python</span><span>TypeScript</span><span>Node.js</span><span>Go</span><span>Java</span><span>PostgreSQL</span><span>Docker</span><span>Cloudflare</span><span>AWS</span><span>LLM/Agents</span><span>Web3</span><span>Linux</span></div>
-        <h3>Languages<span class="zh">语言</span></h3>
+        <h3>Languages</h3>
         <dl class="langs">
-          <dt>English<span class="zh">英语</span></dt><dd>Native</dd>
-          <dt>Cantonese<span class="zh">粤语</span></dt><dd>Native</dd>
-          <dt>Mandarin<span class="zh">普通话</span></dt><dd>Professional</dd>
-          <dt>Spanish<span class="zh">西班牙语</span></dt><dd>Elementary</dd>
-          <dt>Thai<span class="zh">泰语</span></dt><dd>Elementary</dd>
+          <dt>English</dt><dd>Native</dd>
+          <dt>Cantonese</dt><dd>Native</dd>
+          <dt>Mandarin</dt><dd>Professional</dd>
+          <dt>Spanish</dt><dd>Elementary</dd>
+          <dt>Thai</dt><dd>Elementary</dd>
         </dl>
       </aside>
     </div>
@@ -403,28 +366,28 @@ a.card:hover{border-color:var(--accent)}
 <section id="experience" class="section">
   <div class="wrap">
     <div class="section-head">
-      <div><div class="num">04</div><h2>Experience<span class="zh">经历</span></h2></div>
+      <div><div class="num">04</div><h2>Experience</h2></div>
     </div>
     <div class="timeline">
-      <div class="tl-row"><span class="tl-date">Ongoing</span><div class="tl-body"><h3>Independent / Founder<span class="zh">独立创业者</span></h3><p class="role">Builder — AI agents, automation &amp; ventures<span class="zh">构建者 —— AI 代理、自动化与创业项目</span></p><p class="desc">Design and operate self-hosted AI-agent infrastructure and run several small ventures end to end.<span class="zh">设计并运营自托管的 AI 代理基础设施，端到端运营多个小型业务。</span></p></div></div>
-      <div class="tl-row"><span class="tl-date">2022 – 2026</span><div class="tl-body"><h3>OKX</h3><p class="role">Software Engineer II — Quant Platform<span class="zh">高级软件工程师 —— 量化平台</span></p><p class="desc">Delta One Liquidity (2025–2026) · Structured Products (2022–2024). Promoted to SWE II in 2024.<span class="zh">Delta One 流动性团队（2025–2026）· 结构性产品团队（2022–2024）。2024 年晋升为 SWE II。</span></p></div></div>
-      <div class="tl-row"><span class="tl-date">Apr – Dec 2021</span><div class="tl-body"><h3>fair</h3><p class="role">Web Product Manager · Software Engineer<span class="zh">网页产品经理 · 软件工程师</span></p><p class="desc">Part-time product and engineering role in London.<span class="zh">伦敦兼职产品与工程岗位。</span></p></div></div>
-      <div class="tl-row"><span class="tl-date">May – Sep 2020</span><div class="tl-body"><h3>SpaceshipHK</h3><p class="role">Information Technology Trainee<span class="zh">信息技术实习生</span></p><p class="desc">Internship in Hong Kong.<span class="zh">香港实习。</span></p></div></div>
-      <div class="tl-row"><span class="tl-date">May – Aug 2019</span><div class="tl-body"><h3>IT Channel (Asia) Limited</h3><p class="role">Assistant Software Engineer<span class="zh">助理软件工程师</span></p><p class="desc">Internship in Hong Kong.<span class="zh">香港实习。</span></p></div></div>
-      <div class="tl-row"><span class="tl-date">May – Jul 2018</span><div class="tl-body"><h3>Towngas</h3><p class="role">Industrial Trainee<span class="zh">工业实习生</span></p><p class="desc">Internship in Hong Kong.<span class="zh">香港实习。</span></p></div></div>
-      <div class="tl-row"><span class="tl-date">2019 – 2022</span><div class="tl-body"><h3>Durham University</h3><p class="role">BSc — Computer Science<span class="zh">理学学士 —— 计算机科学</span></p><p class="desc">Hild Bede College. Captain of the college pool team.<span class="zh">Hild Bede 学院。学院台球队队长。</span></p></div></div>
-      <div class="tl-row"><span class="tl-date">2018 – 2019</span><div class="tl-body"><h3>University of Toronto</h3><p class="role">BSc — Computer Science<span class="zh">理学学士 —— 计算机科学</span></p><p class="desc">Cheng &amp; William Doo Scholarship recipient.<span class="zh">郑William杜氏奖学金得主。</span></p></div></div>
+      <div class="tl-row"><span class="tl-date">Ongoing</span><div class="tl-body"><h3>Independent / Founder</h3><p class="role">Builder — AI agents, automation &amp; ventures</p><p class="desc">Design and operate self-hosted AI-agent infrastructure and run several small ventures end to end.</p></div></div>
+      <div class="tl-row"><span class="tl-date">2022 – 2026</span><div class="tl-body"><h3>OKX</h3><p class="role">Software Engineer II — Quant Platform</p><p class="desc">Delta One Liquidity (2025–2026) · Structured Products (2022–2024). Promoted to SWE II in 2024.</p></div></div>
+      <div class="tl-row"><span class="tl-date">Apr – Dec 2021</span><div class="tl-body"><h3>fair</h3><p class="role">Web Product Manager · Software Engineer</p><p class="desc">Part-time product and engineering role in London.</p></div></div>
+      <div class="tl-row"><span class="tl-date">May – Sep 2020</span><div class="tl-body"><h3>SpaceshipHK</h3><p class="role">Information Technology Trainee</p><p class="desc">Internship in Hong Kong.</p></div></div>
+      <div class="tl-row"><span class="tl-date">May – Aug 2019</span><div class="tl-body"><h3>IT Channel (Asia) Limited</h3><p class="role">Assistant Software Engineer</p><p class="desc">Internship in Hong Kong.</p></div></div>
+      <div class="tl-row"><span class="tl-date">May – Jul 2018</span><div class="tl-body"><h3>Towngas</h3><p class="role">Industrial Trainee</p><p class="desc">Internship in Hong Kong.</p></div></div>
+      <div class="tl-row"><span class="tl-date">2019 – 2022</span><div class="tl-body"><h3>Durham University</h3><p class="role">BSc — Computer Science</p><p class="desc">Hild Bede College. Captain of the college pool team.</p></div></div>
+      <div class="tl-row"><span class="tl-date">2018 – 2019</span><div class="tl-body"><h3>University of Toronto</h3><p class="role">BSc — Computer Science</p><p class="desc">Cheng &amp; William Doo Scholarship recipient.</p></div></div>
     </div>
     <div class="awards">
-      <div class="award"><div class="k">Award · 2018<span class="zh">奖项 · 2018</span></div><strong>Cheng &amp; William Doo Scholarship<span class="zh">郑William杜氏奖学金</span></strong><span>University of Toronto (HK) Foundation<span class="zh">多伦多大学（香港）基金会</span></span></div>
-      <div class="award"><div class="k">Award · 2016<span class="zh">奖项 · 2016</span></div><strong>1st Runner-Up, Cyber Security Competition<span class="zh">网络安全竞赛亚军</span></strong><span>HKU &amp; Hong Kong Police Force<span class="zh">香港大学 &amp; 香港警务处</span></span></div>
+      <div class="award"><div class="k">Award · 2018</div><strong>Cheng &amp; William Doo Scholarship</strong><span>University of Toronto (HK) Foundation</span></div>
+      <div class="award"><div class="k">Award · 2016</div><strong>1st Runner-Up, Cyber Security Competition</strong><span>HKU &amp; Hong Kong Police Force</span></div>
     </div>
-    <div class="sub-head"><h3>Open source &amp; ventures<span class="zh">开源与创业项目</span></h3><a href="https://github.com/g0rdonL" target="_blank" rel="noopener">github.com/g0rdonL →</a></div>
+    <div class="sub-head"><h3>Open source &amp; ventures</h3><a href="https://github.com/g0rdonL" target="_blank" rel="noopener">github.com/g0rdonL →</a></div>
     <div class="projects">
-      <a class="card" href="https://github.com/g0rdonL/meegle-mcp" target="_blank" rel="noopener"><div class="card-tag">Open source</div><h3>meegle-mcp</h3><p>Community MCP server for Meegle by Lark / Feishu — bringing project management into the agent tool ecosystem.<span class="zh">为 Lark / Feishu 的 Meegle 打造的社区 MCP 服务器 —— 将项目管理接入 AI 代理工具生态。</span></p><span class="card-link">github.com/g0rdonL/meegle-mcp →</span></a>
-      <a class="card" href="https://github.com/g0rdonL/coinstats-mcp" target="_blank" rel="noopener"><div class="card-tag">Open source</div><h3>coinstats-mcp</h3><p>MCP server exposing CoinStats portfolio &amp; market data to LLM agents.<span class="zh">向 LLM 代理暴露 CoinStats 投资组合与市场数据的 MCP 服务器。</span></p><span class="card-link">github →</span></a>
-      <a class="card" href="https://github.com/g0rdonL/agentdash-reporter" target="_blank" rel="noopener"><div class="card-tag">Open source</div><h3>AgentDash Reporter</h3><p>Reports local AI coding sessions (Claude Code, Kimi) to AgentDash.<span class="zh">将本地 AI 编程会话（Claude Code、Kimi）上报至 AgentDash。</span></p><span class="card-link">github →</span></a>
-      <div class="card"><div class="card-tag venture">Venture</div><h3>AgentDash</h3><p>SaaS giving you an ambient, at-a-glance status of your AI coding agents on your phone.<span class="zh">一款 SaaS 产品，让你在手机上随时一眼掌握 AI 编程代理的运行状态。</span></p><span class="card-link muted">In development</span></div>
+      <a class="card" href="https://github.com/g0rdonL/meegle-mcp" target="_blank" rel="noopener"><div class="card-tag">Open source</div><h3>meegle-mcp</h3><p>Community MCP server for Meegle by Lark / Feishu — bringing project management into the agent tool ecosystem.</p><span class="card-link">github.com/g0rdonL/meegle-mcp →</span></a>
+      <a class="card" href="https://github.com/g0rdonL/coinstats-mcp" target="_blank" rel="noopener"><div class="card-tag">Open source</div><h3>coinstats-mcp</h3><p>MCP server exposing CoinStats portfolio &amp; market data to LLM agents.</p><span class="card-link">github →</span></a>
+      <a class="card" href="https://github.com/g0rdonL/agentdash-reporter" target="_blank" rel="noopener"><div class="card-tag">Open source</div><h3>AgentDash Reporter</h3><p>Reports local AI coding sessions (Claude Code, Kimi) to AgentDash.</p><span class="card-link">github →</span></a>
+      <div class="card"><div class="card-tag venture">Venture</div><h3>AgentDash</h3><p>SaaS giving you an ambient, at-a-glance status of your AI coding agents on your phone.</p><span class="card-link muted">In development</span></div>
     </div>
   </div>
 </section>
@@ -434,15 +397,15 @@ a.card:hover{border-color:var(--accent)}
     <div class="panel">
       <div>
         <div class="num">05</div>
-        <h2>Let's automate <em>something</em>.<span class="zh">让我们自动化点什么吧。</span></h2>
-        <p>Free 30-min consultation, no obligation. Tell me what's eating your time and I'll tell you honestly whether AI can fix it.<span class="zh">免费 30 分钟咨询，无任何义务。告诉我什么在消耗你的时间，我会如实告诉你 AI 能否解决它。</span></p>
-        <div class="contact-links"><a class="btn btn-primary" href="mailto:gordon@gordonlee.xyz?subject=Free%20AI%20Automation%20Consultation">Book free consultation<span class="zh">预约免费咨询</span></a><a class="btn btn-ghost" href="https://www.linkedin.com/in/g0rdonl" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-ghost" href="https://github.com/g0rdonL" target="_blank" rel="noopener">GitHub</a></div>
+        <h2>Let's automate <em>something</em>.</h2>
+        <p>Free 30-min consultation, no obligation. Tell me what's eating your time and I'll tell you honestly whether AI can fix it.</p>
+        <div class="contact-links"><a class="btn btn-primary" href="mailto:gordon@gordonlee.xyz?subject=Free%20AI%20Automation%20Consultation">Book free consultation</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/g0rdonl" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-ghost" href="https://github.com/g0rdonL" target="_blank" rel="noopener">GitHub</a></div>
       </div>
       <div class="contact-side">
         <a class="email" href="mailto:gordon@gordonlee.xyz">gordon@gordonlee.xyz</a>
-        <div class="row"><span>Consultation<span class="zh inline">咨询</span></span><b>Free · 30 min</b></div>
-        <div class="row"><span>Written plan<span class="zh inline">书面方案</span></span><b>Within 48h</b></div>
-        <div class="row"><span>Based in<span class="zh inline">所在地</span></span><b>Hong Kong</b></div>
+        <div class="row"><span>Consultation</span><b>Free · 30 min</b></div>
+        <div class="row"><span>Written plan</span><b>Within 48h</b></div>
+        <div class="row"><span>Based in</span><b>Hong Kong</b></div>
       </div>
     </div>
   </div>
